@@ -1,0 +1,25 @@
+<ActionBar title="Catálogo">
+</ActionBar>
+
+<GridLayout rows="auto, *">
+    <TextField
+        row="0"
+        hint="Buscar producto o categoría..."
+        [(ngModel)]="textoBusqueda"
+        (ngModelChange)="filtrar()"
+        class="buscador">
+    </TextField>
+
+    <ListView row="1" [items]="productosFiltrados">
+        <ng-template let-producto="item">
+            <FlexboxLayout class="fila" flexDirection="row" alignItems="center">
+                <Label text="🛒" class="icono"></Label>
+
+                <FlexboxLayout flexDirection="column" flexGrown="1" class="textos">
+                    <Label [text]="producto.nombre" class="nombre"></Label>
+                    <Label [text]="producto.categoria" class="categoria"></Label>
+                </FlexboxLayout>
+            </FlexboxLayout>
+        </ng-template>
+    </ListView>
+</GridLayout>

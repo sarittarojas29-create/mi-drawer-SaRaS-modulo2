@@ -25,6 +25,10 @@ const routes: Routes = [
     loadChildren: () => import('~/app/tareas/tareas.module').then((m) => m.TareasModule),
   },
   {
+    path: 'catalogo',
+    loadChildren: () => import("./catalogo/catalogo.module").then(m => m.CatalogoModule),
+  },
+  {
     path: 'settings',
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },
