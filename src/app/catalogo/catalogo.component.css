@@ -32,3 +32,9 @@
     font-weight: bold;
     color: #2e7d32;
 }
+
+.estrella {
+    font-size: 26;
+    margin-left: 14;
+    padding: 6;
+}

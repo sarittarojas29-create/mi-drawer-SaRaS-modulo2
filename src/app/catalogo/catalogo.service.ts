@@ -6,6 +6,7 @@ export interface Producto {
     categoria: string;
     precio: number;
     favorito: boolean;
+    precioOriginal?: number;
 }
 
 @Injectable({

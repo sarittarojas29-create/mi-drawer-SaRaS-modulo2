@@ -10,7 +10,7 @@
         class="buscador">
     </TextField>
     
-    <PullToRefresh row="1" (refresh)="refrescar($event)">
+    <PullToRefresh row="1" height="100%" width="100%" (refresh)="refrescar($event)">
         <ListView [items]="productosFiltrados" (itemTap)="verDetalle($event)">
             <ng-template let-producto="item">
                 <FlexboxLayout class="fila" flexDirection="row" alignItems="center">
@@ -20,6 +20,14 @@
                         <Label [text]="producto.nombre" class="nombre"></Label>
                         <Label [text]="producto.categoria" class="categoria"></Label>
                     </FlexboxLayout>
+
+                    <Label [text]="'$' + producto.precio" class="precio"></Label>
+
+                    <Label
+                        [text]="producto.favorito ? '⭐' : '☆'"
+                        class="estrella"
+                        (tap)="abrirOpciones(producto)">
+                    </Label>
                 </FlexboxLayout>
             </ng-template>
         </ListView>

@@ -1,5 +1,7 @@
-import { Component, OnInit } from "@angular/core"; 
+import { Component, NgZone, OnInit } from "@angular/core"; 
 import { RouterExtensions } from "@nativescript/angular";
+import { Dialogs } from "@nativescript/core";
+import { Toasty } from "@triniwiz/nativescript-toasty";
 import { CatalogoService, Producto } from "./catalogo.service";
 
 @Component({
@@ -15,7 +17,8 @@ export class CatalogoComponent implements OnInit {
 
     constructor(
         private catalogoService: CatalogoService,
-        private routerExtensions: RouterExtensions
+        private routerExtensions: RouterExtensions,
+        private zone: NgZone
     ) {}
 
     ngOnInit(): void {
@@ -46,5 +49,44 @@ export class CatalogoComponent implements OnInit {
             this.filtrar();
             pullRefresh.refreshing = false;
         }, 1500);
+    }
+
+    abrirOpciones(producto: Producto): void {
+        const textoFavorito = producto.favorito
+            ? "Quitar de favoritos"
+            : "Marcar como favorito";
+        const textoDescuento = producto.precioOriginal
+        ? "Quitar descuento"
+        : "Aplicar descuento del 10%";
+
+        Dialogs.action({
+            title: producto.nombre,
+            message: "¿Qué quieres hacer?",
+            cancelButtonText: "Cancelar",
+            actions: [textoFavorito, textoDescuento]
+        }).then(resultado => {
+            this.zone.run(() => {
+                if (resultado === textoFavorito) {
+                    producto.favorito = !producto.favorito;
+                    this.mostrarToast(
+                        producto.favorito ? "Agregado a favoritos" : "Quitado de favoritos"
+                    );
+                } else if (resultado === textoDescuento) {
+                    if (producto.precioOriginal) {
+                        producto.precio = producto.precioOriginal;
+                        producto.precioOriginal = undefined;
+                        this.mostrarToast("Descuento quitado: $" + producto.precio);
+                    } else {
+                        producto.precioOriginal = producto.precio;
+                        producto.precio = Math.round(producto.precio * 0.9);
+                        this.mostrarToast("Nuevo precio: $" + producto.precio);
+                    }
+                }
+                this.filtrar();
+            });
+        });
+    }
+    private mostrarToast(texto: string): void {
+        new Toasty({ text: texto }).show();
     }
 }
