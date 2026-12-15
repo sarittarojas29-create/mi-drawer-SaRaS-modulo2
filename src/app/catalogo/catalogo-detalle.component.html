@@ -1,0 +1,10 @@
+<ActionBar title="Detalle del producto">
+    <NavigationButton text="Atrás"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20">
+    <Label [text]="producto?.nombre" class="h2"></Label>
+    <Label [text]="'Categoria: ' + producto?.categoria"></Label>
+    <Label [text]="'Precio: $' + producto?.precio"></Label>
+    <Label [text]="producto?.favorito ? 'Es favorito' : 'No es favorito'"></Label>
+</StackLayout>

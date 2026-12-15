@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core"; 
+import { RouterExtensions } from "@nativescript/angular";
 import { CatalogoService, Producto } from "./catalogo.service";
 
 @Component({
@@ -12,7 +13,10 @@ export class CatalogoComponent implements OnInit {
     productosFiltrados: Producto[] = [];
     textoBusqueda: string = "";
 
-    constructor(private catalogoService: CatalogoService) {}
+    constructor(
+        private catalogoService: CatalogoService,
+        private routerExtensions: RouterExtensions
+    ) {}
 
     ngOnInit(): void {
         this.productos = this.catalogoService.obtenerTodos();
@@ -25,5 +29,22 @@ export class CatalogoComponent implements OnInit {
             p.nombre.toLowerCase().includes(texto) ||
             p.categoria.toLowerCase().includes(texto)
         );
+    }
+
+    verDetalle(args: any): void {
+        const producto = this.productosFiltrados[args.index];
+        this.routerExtensions.navigate(["/catalogo/detalle", producto.id], {
+            transition: { name: "slide" }
+        });
+    }
+
+    refrescar(args: any): void { 
+        const pullRefresh = args.object;
+        setTimeout(() => {
+            this.catalogoService.agregarNuevo();
+            this.productos = this.catalogoService.obtenerTodos();
+            this.filtrar();
+            pullRefresh.refreshing = false;
+        }, 1500);
     }
 }

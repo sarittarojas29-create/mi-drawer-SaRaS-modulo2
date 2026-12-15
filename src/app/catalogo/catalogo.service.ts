@@ -28,4 +28,16 @@ export class CatalogoService {
     obtenerPorId(id: number): Producto | undefined {
          return this.productos.find(p => p.id === id);
     }
+    private contadorNuevos = 0;
+
+    agregarNuevo(): void {
+        this.contadorNuevos++;
+        this.productos.push({
+            id: this.productos.length + 1,
+            nombre: "Producto nuevo " + this.contadorNuevos,
+            categoria: "Novedades",
+            precio: 100 + this.contadorNuevos * 10,
+            favorito: false
+        });
+    }
 }
