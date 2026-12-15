@@ -1,6 +1,6 @@
 import { Component, NgZone, OnInit } from "@angular/core"; 
 import { RouterExtensions } from "@nativescript/angular";
-import { Dialogs } from "@nativescript/core";
+import { Dialogs, Page } from "@nativescript/core";
 import { Toasty } from "@triniwiz/nativescript-toasty";
 import { CatalogoService, Producto } from "./catalogo.service";
 
@@ -18,12 +18,17 @@ export class CatalogoComponent implements OnInit {
     constructor(
         private catalogoService: CatalogoService,
         private routerExtensions: RouterExtensions,
-        private zone: NgZone
+        private zone: NgZone,
+        private page: Page
     ) {}
 
     ngOnInit(): void {
         this.productos = this.catalogoService.obtenerTodos();
         this.productosFiltrados = this.productos;
+
+        this.page.on("navigatedTo", () => {
+            this.zone.run(() => this.filtrar());
+        });
     }
 
     filtrar(): void {
@@ -39,6 +44,10 @@ export class CatalogoComponent implements OnInit {
         this.routerExtensions.navigate(["/catalogo/detalle", producto.id], {
             transition: { name: "slide" }
         });
+    }
+
+    irAgregar(): void {
+        this.routerExtensions.navigate(["/catalogo/agregar"]);
     }
 
     refrescar(args: any): void { 

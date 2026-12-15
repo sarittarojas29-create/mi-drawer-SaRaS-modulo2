@@ -41,4 +41,14 @@ export class CatalogoService {
             favorito: false
         });
     }
+
+    agregarProducto(nombre: string, categoria: string, precio: number): void {
+        this.productos.push({
+            id: this.productos.length + 1,
+            nombre: nombre, 
+            categoria: categoria,
+            precio: precio,
+            favorito: false
+        });
+    }
 }
