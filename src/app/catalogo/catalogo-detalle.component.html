@@ -2,9 +2,25 @@
     <NavigationButton text="Atrás"></NavigationButton>
 </ActionBar>
 
-<StackLayout class="p-20">
+<StackLayout class="p-20" height="100%" (doubleTap)="alternarFavorito()">
     <Label [text]="producto?.nombre" class="h2"></Label>
     <Label [text]="'Categoria: ' + producto?.categoria"></Label>
     <Label [text]="'Precio: $' + producto?.precio"></Label>
     <Label [text]="producto?.favorito ? 'Es favorito' : 'No es favorito'"></Label>
+
+    <Label
+        #estrella
+        [text]="producto?.favorito ? '⭐' : '☆'"
+        fontSize="70"
+        horizontalAlignment="center"
+        class="m-t-20">
+    </Label>
+
+    <Label
+        text="Da doble toque en la pantalla para marcar favorito"
+        textWrap="true"
+        horizontalAlignment="center"
+        color="gray"
+        class="m-t-10">
+    </Label>
 </StackLayout>
